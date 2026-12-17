@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/logo.svg" alt="SPRAT logo, a small blue fish" width="140"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/rigsutra/sprat/main/docs/assets/logo.svg" alt="SPRAT logo, a small blue fish" width="140"></p>
 
 # SPRAT
 
@@ -16,7 +16,7 @@ have done.
 The backend language doesn't matter. Everything goes through the spec and HTTP, so
 .NET, Express, Spring, FastAPI and Go APIs all work the same way.
 
-![SPRAT run page: findings for the bundled demo API, most severe first, each with how to fix it](docs/assets/screenshot-run.png)
+![SPRAT run page: findings for the bundled demo API, most severe first, each with how to fix it](https://raw.githubusercontent.com/rigsutra/sprat/main/docs/assets/screenshot-run.png)
 
 > **Run it against staging, never production.** Fuzzing and ZAP send thousands of
 > requests, including POST/PUT/DELETE with garbage data. Use test accounts.
@@ -89,6 +89,7 @@ sprat ui        # then open http://localhost:8787
 - [Writing specs that test well](#writing-specs-that-test-well)
 - [HTTPS certificates](#https-certificates)
 - [Safety](#safety)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -124,7 +125,7 @@ sprat discover https://orders-staging.example.com
 
 ### Inside a project
 
-![APIs tab: every operation grouped by tag with its last result](docs/assets/screenshot-apis.png)
+![APIs tab: every operation grouped by tag with its last result](https://raw.githubusercontent.com/rigsutra/sprat/main/docs/assets/screenshot-apis.png)
 
 - **APIs** tab — every operation grouped by tag, with its last result (click it to
   see that API's findings). Tick APIs and press **Run selected**, or use **▶ Run** on
@@ -144,7 +145,7 @@ After the run, the feed is kept as a collapsed **Activity log**.
 
 ### HTML report
 
-![HTML report: summary counts and problems grouped by root cause](docs/assets/screenshot-report.png)
+![HTML report: summary counts and problems grouped by root cause](https://raw.githubusercontent.com/rigsutra/sprat/main/docs/assets/screenshot-report.png)
 
 Run page → **Open HTML report** (also inside the ZIP as `test-report.html`). One
 self-contained file you can open offline or send to someone:
@@ -341,6 +342,34 @@ rejected. To trust one more CA (for example on Linux CI), export it as PEM and s
 Run against **staging**, never production. Fuzzing and ZAP active scanning send
 thousands of requests, including POST/PUT/DELETE with garbage data. Use test
 accounts for the tokens.
+
+## FAQ
+
+**How do I security-test a REST API from its OpenAPI or Swagger file?**
+Point SPRAT at the spec (or the running app's URL) and run `sprat run` or
+`sprat ui`. It runs spec linting, fuzzing, wrong-type probing, auth and BOLA checks,
+and an OWASP ZAP scan, and puts everything in one report.
+
+**How is SPRAT different from Schemathesis, Spectral or OWASP ZAP alone?**
+SPRAT runs all three for you with one config and one login setup, renews tokens
+mid-run, merges the results into one report, and adds two checks they don't do:
+per-field wrong-type probing and BOLA (cross-user access) testing.
+
+**Can it find BOLA / IDOR vulnerabilities?**
+Yes. You list a few resources user A owns; SPRAT checks that user A can read them
+and that user B can't. See [BOLA tests](#bola-tests).
+
+**Does it work with ASP.NET Core, Express, Spring, FastAPI or Go?**
+Yes. It only talks to the spec and HTTP, so the backend language doesn't matter.
+It finds Swashbuckle, NSwag, swagger-ui-express and FastAPI specs by itself.
+
+**Can I run it in CI?**
+Yes. `sprat run --config x.yaml --fail-on high` exits with 1 when a finding at or
+above that severity is found. See `examples/azure-pipelines.yml`.
+
+**Does it support APIs that need login or expiring JWTs?**
+Yes. Give it the login endpoint and it fetches tokens and renews them before they
+expire, for both test users. See [Automatic login](#automatic-login).
 
 ## Contributing
 

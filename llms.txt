@@ -1,0 +1,33 @@
+# SPRAT
+
+> SPRAT (Spec Probing, Robustness & Attack Testing) is a free, open-source Python tool that tests any REST API from its OpenAPI/Swagger spec. In one run it lints the spec (Spectral), fuzzes every endpoint (Schemathesis), sends wrong types to every request field, checks broken object level authorization (BOLA / IDOR: user B reading user A's data), and runs an OWASP ZAP DAST scan. It produces one HTML/JSON report and has a web UI plus a CLI whose exit code can gate CI.
+
+Key facts:
+- Install: `git clone https://github.com/rigsutra/sprat && cd sprat && pip install -e .`
+- Run: `sprat run --config myapi.yaml`, or `sprat ui` for the web UI at http://localhost:8787
+- Find a spec automatically: `sprat discover https://staging.example.com`
+- Works with any backend language (.NET, Express, Spring, FastAPI, Go): everything goes through the spec and HTTP.
+- Handles login: fetches and renews short-lived tokens (JWT) during a run, for two test users.
+- Requires Python 3.10+. Node.js (for lint) and Docker (for ZAP) are optional.
+- Intended for staging environments, never production.
+- License: Apache-2.0.
+
+## Docs
+
+- [README](https://github.com/rigsutra/sprat/blob/main/README.md): overview, quick start, web UI, CLI, BOLA tests, FAQ
+- [Stages](https://github.com/rigsutra/sprat/blob/main/docs/STAGES.md): what each stage tests, every test case it sends, and what counts as pass or fail
+- [How it works](https://github.com/rigsutra/sprat/blob/main/docs/HOW_IT_WORKS.md): architecture and pipeline
+- [Swagger guide](https://github.com/rigsutra/sprat/blob/main/docs/SWAGGER_GUIDE.md): writing OpenAPI specs that test well (ASP.NET Core, Express)
+- [AI rules for OpenAPI](https://github.com/rigsutra/sprat/blob/main/docs/AI_RULES_OPENAPI.md): a rules block to paste into AI coding assistant instructions
+
+## Examples
+
+- [examples/demo_api.py](https://github.com/rigsutra/sprat/blob/main/examples/demo_api.py): a FastAPI demo API with planted bugs
+- [examples/demo.yaml](https://github.com/rigsutra/sprat/blob/main/examples/demo.yaml): CLI config for the demo, including BOLA scenarios
+- [examples/demo-login.yaml](https://github.com/rigsutra/sprat/blob/main/examples/demo-login.yaml): automatic login and token renewal
+- [examples/azure-pipelines.yml](https://github.com/rigsutra/sprat/blob/main/examples/azure-pipelines.yml): running SPRAT in CI
+
+## Optional
+
+- [Contributing](https://github.com/rigsutra/sprat/blob/main/CONTRIBUTING.md): dev setup and running tests
+- [Security policy](https://github.com/rigsutra/sprat/blob/main/SECURITY.md): reporting vulnerabilities in SPRAT itself
